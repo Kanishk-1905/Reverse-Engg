@@ -1,0 +1,108 @@
+Reverse Engineering day 1:
+
+Source-pwn.college reverse engineering module
+
+L1:
+
+ELF-Executable and Linkable Format
+refers to executable files
+
+readelf: command displays info about an ELF
+
+ELF headers: has the source of info used when 
+loading a file
+
+magic number: 7f 45 4c 46
+every time the magic number is the one which 
+indicates the format of the file like ELF or
+python script,etc
+
+Program header: memory allocator
+
+load: tells which segment goes where into the 
+memory and in what mode(read, write,exec)
+these are the info on which the program 
+is executed
+
+interp: same as load, but works with libraries
+contains the path to the dynamic linker
+
+section header: they describe the internal 
+structure of the ELF file
+
+symbols: to find libs, resolve func calls dynamically
+
+commands:gcc,readelf,objdump,nm,patchelf,objcopy,
+strip,kaitai struct(website)
+
+L2:
+process: every program that runs is a process
+attributes of Linux processes:
+state, priority,  virtual memory space, etc.
+
+every process comes from a parent process
+
+execve: replace the current process with a new program
+
+how a cat process processes:
+
+1. process creation
+2. check whether it is executable
+3. what to load: checks the beginning
+eg if it is a shebang [#!], it takes the thing after #!
+as the interptreter and the file it is written in as argument or 
+if the file is of format in /proc/sys/fs/binfmt_misc
+takes it as interpreter and original file as arguement
+
+couldn't process anything further
+
+Challenges:
+1:python
+given /challenge/cimg a python script
+after reading it decoding what each line meant
+finally found out that    assert header[:4] == b"{:m6",
+"ERROR: Invalid magic number!"
+checks for first 4 bytes to be {:m6
+
+so created a file called c.cimg, used nano to write
+{:m6 into it, then
+/challenge/cimg c.cimg
+
+2. c
+used gdb to disassemble the main code
+cmp- comparison- shows wherever the code did comparision
+in 4 places with 4 bytes: $0x7b, $0x3a, $0x6d, $0x36
+which is {:m6, same as previous
+
+so created a file called c.cimg, used nano to write
+{:m6 into it, then
+/challenge/cimg c.cimg
+
+3.x86
+I tried my best but couldn't understand why but the 
+last method worked for this too.
+
+having a hard time figuring things myself. many new commands
+rushed through without much explanation
+so asked some ai help. if you can please help me out
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
